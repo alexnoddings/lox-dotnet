@@ -277,7 +277,7 @@ dotnet_diagnostic.IDE0200.severity = none
 # Remove redundant nullable directive
 dotnet_diagnostic.IDE0240.severity = warning
 
-[**/Tests/*.cs]
+[**/Tests/**.cs]
 # Identifiers should not contain underscores
 dotnet_diagnostic.CA1707.severity = none
 
