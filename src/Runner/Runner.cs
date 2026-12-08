@@ -1,3 +1,5 @@
+using System.Text;
+
 namespace Lox;
 
 public class Runner
@@ -37,6 +39,14 @@ public class Runner
 
     internal int RunFile(string path)
     {
+        if (!File.Exists(path))
+        {
+            _error.WriteLine("File not found: " + path);
+            return 66;
+        }
+
+        var content = File.ReadAllText(path, Encoding.UTF8);
+        RunCode(content);
         return 0;
     }
 
