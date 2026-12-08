@@ -52,9 +52,23 @@ public class Runner
 
     internal void RunCode(string lox)
     {
+        _ = _in;
+        _ = lox;
     }
 
     internal void RunPrompt()
     {
+        _out.WriteLine("** lox REPL **");
+        _out.WriteLine("Enter 'exit' or Ctrl-Z, then return to exit");
+        while (true)
+        {
+            _out.Write(">> ");
+            var line = _in.ReadLine();
+            // ^Z (Ctrl-Z + return) will return null
+            if (line is null || line.Equals("exit", StringComparison.Ordinal))
+                break;
+
+            RunCode(line);
+        }
     }
 }
