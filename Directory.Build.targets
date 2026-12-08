@@ -1,0 +1,40 @@
+<Project>
+
+  <PropertyGroup>
+    <!--
+      GenerateDocumentationFile is on to make sure any documentation comments get checked for
+      syntax during the build, but we don't want to report warnings for missing comments.
+      CS1573: Parameter 'parameter' has no matching param tag in the XML comment for 'parameter' (but other parameters do)
+      CS1591: Missing XML comment for publicly visible type or member 'Type_or_Member'
+      CS1712: Type parameter 'type_parameter' has no matching typeparam tag in the XML comment on 'type_or_member' (but other type parameters do)
+    -->
+    <NoWarn>$(NoWarn);CS1573;CS1591;CS1712</NoWarn>
+  </PropertyGroup>
+
+  <!-- Relaxes quality gates during dev -->
+  <PropertyGroup Label="Dev-time relaxations" Condition="$(IsDevBuild)">
+    <!-- CS0162: Unreachable code detected. -->
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);CS0162</WarningsNotAsErrors>
+    <!-- CS0169: Field is never used. -->
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);CS0169</WarningsNotAsErrors>
+    <!-- CA1822: Member does not access instance data and can be marked as static. -->
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);CA1822</WarningsNotAsErrors>
+    <!-- CA1823: Unused field. -->
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);CA1823</WarningsNotAsErrors>
+    <!-- CS1998: This async method lacks 'await' operators and will run synchronously. -->
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);CS1998</WarningsNotAsErrors>
+    <!-- CS8321: Local function is declared but never used. -->
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);CS8321</WarningsNotAsErrors>
+    <!-- IDE0005: Remove unnecessary using directives. -->
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);IDE0005</WarningsNotAsErrors>
+    <!-- IDE0051: Remove unused private member. -->
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);IDE0051</WarningsNotAsErrors>
+    <!-- IDE0059: Remove unnecessary value assignment. -->
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);IDE0059</WarningsNotAsErrors>
+    <!-- IDE0060 : Remove unused parameter. -->
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);IDE0060</WarningsNotAsErrors>
+    <!-- IDE2000: Avoid multiple blank lines. -->
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);IDE2000</WarningsNotAsErrors>
+  </PropertyGroup>
+
+</Project>
