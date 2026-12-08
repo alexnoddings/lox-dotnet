@@ -23,7 +23,7 @@ public class RunnerTests : LoxTests
     public async Task RunFile_Absolute_DoesNotExist_PrintsError()
     {
         // Arrange
-        var currentDirectory =  Directory.GetCurrentDirectory();
+        var currentDirectory = Directory.GetCurrentDirectory();
         var absoluteFakeFilePath = GetFakeFilePathAbsolute();
         var relativeFakeFilePath = Path.GetRelativePath(currentDirectory, absoluteFakeFilePath);
         var expectedError = "File not found: " + relativeFakeFilePath;
