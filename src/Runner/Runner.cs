@@ -1,4 +1,5 @@
 using System.Text;
+using Lox.Lexing;
 
 namespace Lox;
 
@@ -7,6 +8,8 @@ public class Runner
     private readonly TextReader _in;
     private readonly TextWriter _out;
     private readonly TextWriter _error;
+
+    public bool Errored { get; private set; }
 
     public Runner(TextReader @in, TextWriter @out, TextWriter error)
     {
@@ -33,8 +36,7 @@ public class Runner
             return RunFile(args[0]);
         }
 
-        RunPrompt();
-        return 0;
+        return RunPrompt();
     }
 
     internal int RunFile(string path)
@@ -47,16 +49,10 @@ public class Runner
 
         var content = File.ReadAllText(path, Encoding.UTF8);
         RunCode(content);
-        return 0;
+        return Errored ? 65 : 0;
     }
 
-    internal void RunCode(string lox)
-    {
-        _ = _in;
-        _ = lox;
-    }
-
-    internal void RunPrompt()
+    internal int RunPrompt()
     {
         _out.WriteLine("** lox REPL **");
         _out.WriteLine("Enter 'exit' or Ctrl-Z, then return to exit");
@@ -69,6 +65,33 @@ public class Runner
                 break;
 
             RunCode(line);
+            Errored = false;
+        }
+
+        return 0;
+    }
+
+    internal void RunCode(string code)
+    {
+        var scanner = new Lexer(code);
+        var result = scanner.Scan();
+
+        // Temp impl
+        foreach (var token in result.Tokens)
+        {
+            _out.Write(token.Lexeme);
         }
     }
+
+    internal void PrintError(int line, string message)
+    {
+        ReportError(line, "", message);
+    }
+
+    private void ReportError(int line, string where, string message)
+    {
+        _error.WriteLine("[line " + line + "] Error" + where + ": " + message);
+        Errored = true;
+    }
+
 }
